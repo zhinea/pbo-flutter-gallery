@@ -1,17 +1,25 @@
-# pbo_gallery
+# Galeri Foto (PBO Flutter Gallery)
 
-A new Flutter project.
+Aplikasi Galeri Foto berbasis Flutter dan Supabase untuk proyek kelompok mata kuliah Pemrograman Berorientasi Objek Kelas 3A - Kelompok 1.
 
-## Getting Started
+## Anggota Kelompok & Peran
 
-This project is a starting point for a Flutter application.
+| NIM | Nama | Peran | Tanggung Jawab |
+| :--- | :--- | :--- | :--- |
+| 25090029 | Muhamad Zidna Fadla | Mahasiswa A | Repo & Integrasi |
+| 25090032 | Raihan Putra Khairullah | Mahasiswa B | Data & Halaman Galeri |
+| 25090014 | Aliza Rizki Beria | Mahasiswa C | Form & Dokumentasi |
 
-A few resources to get you started if this is your first Flutter project:
+## Cara Setup Supabase
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. Buat proyek baru di [Supabase](https://supabase.com/).
+2. Buka menu **SQL Editor** di dashboard Supabase.
+3. Salin dan jalankan skrip SQL yang tersedia di file `supabase/setup.sql` untuk membuat tabel `photos`, kebijakan RLS (*Row Level Security*), Realtime, dan bucket storage `photos`.
+4. Masuk ke menu **Project Settings → API**, lalu catat **Project URL** dan **anon public key**.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Cara Menjalankan Aplikasi
+
+1. Clone repositori ini:
+   ```bash
+   git clone [https://github.com/zhinea/pbo-flutter-gallery.git](https://github.com/zhinea/pbo-flutter-gallery.git)
+   cd pbo-flutter-gallery
