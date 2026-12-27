@@ -1,6 +1,6 @@
 # Galeri Foto (PBO Flutter Gallery)
 
-Aplikasi Galeri Foto berbasis Flutter dan Supabase untuk proyek kelompok mata kuliah Pemrograman Berorientasi Objek (DTI3019) Kelas 3A - Kelompok 1.
+Aplikasi Galeri Foto berbasis Flutter dan Supabase untuk proyek kelompok mata kuliah Pemrograman Berorientasi Objek Kelas 3A - Kelompok 1.
 
 ## Anggota Kelompok & Peran
 
