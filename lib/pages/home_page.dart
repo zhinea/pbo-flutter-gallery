@@ -15,6 +15,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late Stream<List<Photo>> _stream;
+  String _kataKunci = '';
 
   @override
   void initState() {
@@ -31,6 +32,22 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(appTitle),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(64),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+            child: TextField(
+              decoration: const InputDecoration(
+                hintText: 'Cari judul foto',
+                prefixIcon: Icon(Icons.search),
+                border: OutlineInputBorder(),
+                isDense: true,
+              ),
+              onChanged: (v) =>
+                  setState(() => _kataKunci = v.trim().toLowerCase()),
+            ),
+          ),
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Tambah foto',
@@ -64,9 +81,17 @@ class _HomePageState extends State<HomePage> {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
-          final foto = snapshot.data!;
+          // Pencarian dilakukan di aplikasi karena stream realtime
+          // Supabase tidak mendukung filter teks.
+          final foto = snapshot.data!
+              .where((p) => p.title.toLowerCase().contains(_kataKunci))
+              .toList();
           if (foto.isEmpty) {
-            return const Center(child: Text('Belum ada foto'));
+            return Center(
+              child: Text(_kataKunci.isEmpty
+                  ? 'Belum ada foto'
+                  : 'Tidak ada foto yang cocok'),
+            );
           }
           return GridView.builder(
             padding: const EdgeInsets.all(12),
