@@ -21,5 +21,19 @@ Aplikasi Galeri Foto berbasis Flutter dan Supabase untuk proyek kelompok mata ku
 
 1. Clone repositori ini:
    ```bash
-   git clone [https://github.com/zhinea/pbo-flutter-gallery.git](https://github.com/zhinea/pbo-flutter-gallery.git)
+   git clone https://github.com/zhinea/pbo-flutter-gallery.git
    cd pbo-flutter-gallery
+   ```
+2. Pasang paket:
+   ```bash
+   flutter pub get
+   ```
+3. Salin `env.example.json` menjadi `env.json`, lalu isi URL dan anon key Supabase:
+   ```bash
+   cp env.example.json env.json
+   ```
+   File `env.json` tidak boleh di-commit (sudah ada di `.gitignore`).
+4. Jalankan aplikasi:
+   ```bash
+   flutter run --dart-define-from-file=env.json
+   ```
